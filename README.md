@@ -4,6 +4,22 @@ Lean 4 proofs and reproducibility files for *Sharp high-dimensional threshold in
 
 For frustration-free nearest-neighbor projector Hamiltonians on a $D$-dimensional torus, the optimal large-box threshold coefficient among admissible product weights grows as $(e/2)D+o(D)$ in high dimension. The Lean development proves the matching bounds and the finite-volume operator criterion. Separate Python calculations certify the local gaps used for the square and cubic PVBS examples.
 
+## Cite the paper
+
+[Paper and abstract](https://kawhiqaq.github.io/product-weighted-knabe/) · [Full text (PDF)](https://kawhiqaq.github.io/product-weighted-knabe/paper.pdf) · [Download BibTeX](docs/paper.bib)
+
+```bibtex
+@misc{tan2026knabe,
+  author = {Tan, Hao and Zhang, Qimin},
+  title  = {Sharp high-dimensional threshold in the product-weighted {Knabe} spectral-gap criterion},
+  year   = {2026},
+  note   = {Preprint},
+  url    = {https://kawhiqaq.github.io/product-weighted-knabe/}
+}
+```
+
+The MIT license covers the software in this repository.
+
 ## Verify the proofs
 
 Install [elan](https://github.com/leanprover/elan). From the repository root, run:

@@ -1,0 +1,40 @@
+:root {
+  color-scheme: light;
+  --ink: #192f37;
+  --accent: #146261;
+  --rule: #d1dbd9;
+  --sans: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  font-family: "STIX Two Text", Georgia, serif;
+  color: var(--ink);
+  background: #fff;
+}
+* { box-sizing: border-box; }
+body { margin: 0; border-top: .4rem solid var(--accent); }
+main { max-width: 52rem; margin: auto; padding: clamp(2rem, 6vw, 5rem) clamp(1.15rem, 5vw, 3rem); }
+header, section, figure { padding-bottom: 1.8rem; }
+header, figure { border-bottom: 1px solid var(--rule); }
+.dateline, nav, .affiliations, figcaption, .citation-heading a { font-family: var(--sans); }
+.dateline { color: var(--accent); font-size: .9rem; font-weight: 600; margin: 0 0 1.25rem; }
+.dateline span { margin: 0 .5rem; }
+h1, h2 { font-weight: normal; text-wrap: balance; }
+h1 { font-size: clamp(2.1rem, 5.6vw, 3.55rem); line-height: 1.06; letter-spacing: -.035em; margin: 0; }
+h2 { font-size: 1.7rem; margin: 1.8rem 0 .75rem; }
+.authors { font-size: 1.28rem; margin: 1.4rem 0 .45rem; }
+.affiliations, figcaption { color: #465b62; font-size: .95rem; line-height: 1.55; }
+.affiliations { margin: 0; }
+sup { font-size: .72em; line-height: 0; }
+a { color: var(--accent); text-underline-offset: .18em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 3px solid #b36a13; outline-offset: 3px; }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.45rem; margin-top: 1.55rem; font-size: .96rem; }
+.primary { background: var(--accent); color: white; padding: .7rem 1rem; border-radius: .25rem; text-decoration: none; }
+.primary:hover { background: #0b4b4a; }
+section p { font-size: 1.1rem; line-height: 1.7; margin: 0; }
+figure { margin: 0; }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { margin-top: .7rem; }
+.citation-heading { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; align-items: baseline; }
+.citation-heading a { font-size: .9rem; }
+pre { margin: .6rem 0 0; padding: 1rem; background: #f2f6f5; border-left: 3px solid #82aaa7; white-space: pre-wrap; overflow-wrap: anywhere; font: .85rem/1.55 "IBM Plex Mono", Menlo, monospace; }
+button { font: .9rem var(--sans); color: var(--accent); background: white; border: 1px solid var(--rule); border-radius: .25rem; padding: .3rem .65rem; cursor: pointer; }
+button:focus-visible { outline: 3px solid #b36a13; outline-offset: 3px; }

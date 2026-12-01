@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sharp high-dimensional threshold in the product-weighted Knabe spectral-gap criterion</title>
+  <meta name="description" content="Hao Tan and Qimin Zhang derive the optimal high-dimensional threshold coefficient for the product-weighted Knabe spectral-gap criterion. Preprint, Lean proofs, and finite-box calculations.">
+  <link rel="canonical" href="https://kawhiqaq.github.io/product-weighted-knabe/">
+  <meta name="citation_title" content="Sharp high-dimensional threshold in the product-weighted Knabe spectral-gap criterion">
+  <meta name="citation_author" content="Tan, Hao">
+  <meta name="citation_author" content="Zhang, Qimin">
+  <meta name="citation_publication_date" content="2026/12/01">
+  <meta name="citation_pdf_url" content="https://kawhiqaq.github.io/product-weighted-knabe/paper.pdf">
+  <link rel="stylesheet" href="paper.css">
+</head>
+<body>
+  <main>
+    <header>
+      <p class="dateline">Preprint <span aria-hidden="true">/</span> <time datetime="2026-12-01">1 December 2026</time></p>
+      <h1>Sharp high-dimensional threshold in the product-weighted Knabe spectral-gap criterion</h1>
+      <p class="authors">Hao Tan<sup>1</sup> and Qimin Zhang<sup>2</sup></p>
+      <p class="affiliations"><sup>1</sup> The Hong Kong University of Science and Technology (Guangzhou)<br>
+      <sup>2</sup> The Hong Kong Polytechnic University</p>
+      <nav aria-label="Paper resources">
+        <a class="primary" href="paper.pdf">Read the PDF</a>
+        <a href="https://github.com/KawhiQaQ/product-weighted-knabe">Code and proofs</a>
+        <a href="#citation">Cite the paper</a>
+      </nav>
+    </header>
+    <section aria-labelledby="abstract">
+      <h2 id="abstract">Abstract</h2>
+      <p>For a frustration-free nearest-neighbor projector Hamiltonian on a <i>D</i>-dimensional torus, a Knabe criterion bounds the global gap in terms of the gap on an open box of side ℓ. For the parabolic weights of Lemm and Xiang, the coefficient of ℓ<sup>−2</sup> in the large-box threshold is 5(6/5)<sup><i>D</i></sup>. We construct discrete Helmholtz weights that reduce this exponential dependence to (<i>e</i>/2)<i>D</i> + <i>o</i>(<i>D</i>) as <i>D</i> → ∞. For each fixed <i>D</i> ≥ 2, the large-box lower limit of the optimized coefficient is at least (<i>D</i> + 1)<sup><i>D</i>+1</sup>/(2<i>D</i><sup><i>D</i></sup>), so the leading constant <i>e</i>/2 is optimal among admissible product weights. Our gap prefactor is at least <i>e</i><sup>−5/4</sup> for ℓ ≥ 4(<i>D</i> + 5) and tends to <i>e</i><sup>−1</sup> when we take ℓ → ∞ before <i>D</i> → ∞. Explicit trials improve on the parabolic coefficient at every fixed <i>D</i> ≥ 2. In a spin-1/2 model, the Helmholtz weights certify positive torus gaps from an 11 × 11 square and a 7<sup>3</sup> cube. With the Lemm–Xiang bond weights fixed, the optimal site interpolation gives a threshold above the local gap on each box. We prove the weight estimates and the resulting gap criterion in Lean 4.</p>
+    </section>
+    <figure>
+      <a href="dimension-bounds.png" aria-label="Open Figure 2 at full size"><img src="dimension-bounds.png" alt="Two plots of the large-box threshold against dimension. The Helmholtz trial grows more slowly than the parabolic coefficient. After division by dimension, the upper and lower bounds approach e/2."></a>
+      <figcaption><strong>Figure 2.</strong> Threshold coefficients after the large-box limit. The shaded interval in panel (b) contains both the lower and upper large-box limits of the optimal coefficient divided by dimension.</figcaption>
+    </figure>
+    <section aria-labelledby="citation">
+      <div class="citation-heading"><h2 id="citation">Cite the paper</h2><a download href="paper.bib">Download BibTeX</a><button type="button" id="copy" hidden>Copy BibTeX</button></div>
+      <pre><code id="bibtex">@misc{tan2026knabe,
+  author = {Tan, Hao and Zhang, Qimin},
+  title  = {Sharp high-dimensional threshold in the product-weighted {Knabe} spectral-gap criterion},
+  year   = {2026},
+  note   = {Preprint},
+  url    = {https://kawhiqaq.github.io/product-weighted-knabe/}
+}</code></pre>
+    </section>
+  </main>
+  <script>
+    const copyButton = document.getElementById("copy");
+    if (navigator.clipboard) {
+      copyButton.hidden = false;
+      copyButton.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(document.getElementById("bibtex").textContent);
+          copyButton.textContent = "Copied";
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(document.getElementById("bibtex"));
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          copyButton.textContent = "BibTeX selected";
+        }
+      });
+    }
+  </script>
+</body>
+</html>
