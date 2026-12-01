@@ -1,12 +1,14 @@
 # Product-weighted Knabe spectral-gap criterion
 
+[Paper and abstract](https://kawhiqaq.github.io/product-weighted-knabe/) · [Full text (PDF)](https://kawhiqaq.github.io/product-weighted-knabe/paper.pdf)
+
 Lean 4 proofs and reproducibility files for *Sharp high-dimensional threshold in the product-weighted Knabe spectral-gap criterion*, by Hao Tan and Qimin Zhang.
 
 For frustration-free nearest-neighbor projector Hamiltonians on a $D$-dimensional torus, the optimal large-box threshold coefficient among admissible product weights grows as $(e/2)D+o(D)$ in high dimension. The Lean development proves the matching bounds and the finite-volume operator criterion. Separate Python calculations certify the local gaps used for the square and cubic PVBS examples.
 
 ## Cite the paper
 
-[Paper and abstract](https://kawhiqaq.github.io/product-weighted-knabe/) · [Full text (PDF)](https://kawhiqaq.github.io/product-weighted-knabe/paper.pdf) · [Download BibTeX](docs/paper.bib)
+[Download BibTeX](docs/paper.bib)
 
 ```bibtex
 @misc{tan2026knabe,
