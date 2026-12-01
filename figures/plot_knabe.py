@@ -23,6 +23,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.patheffects import withStroke
 from matplotlib.ticker import FixedLocator, NullLocator, ScalarFormatter
 import numpy as np
 
@@ -307,34 +308,42 @@ def geometry_figure():
     fig.subplots_adjust(left=.025, right=.985, bottom=.03, top=.84, wspace=.15)
     for ax in (box, pairs):
         ax.set_aspect("equal")
+        ax.set_anchor("N")
         ax.axis("off")
     box.set_title("(a)  Open box", loc="left", fontsize=8.3, pad=4)
     pairs.set_title("(b)  Bond overlaps", loc="left", fontsize=8.3, pad=4)
+    lattice = dict(color="#ADB9BD", lw=.6, zorder=1)
     for i in range(5):
-        box.plot([0, 4], [i, i], color="#ADB9BD", lw=.6)
-        box.plot([i, i], [0, 4], color="#ADB9BD", lw=.6)
+        box.plot([0, 4], [i, i], **lattice)
+        box.plot([i, i], [0, 4], **lattice)
+        box.text(i, -.19, str(i), ha="center", va="top", fontsize=6.6)
+        box.text(-.17, i, str(i), ha="right", va="center", fontsize=6.6)
     x, y = np.meshgrid(range(5), range(5))
     box.scatter(x, y, s=5, color="#475B60", zorder=3)
     box.plot([1, 2], [2, 2], color=TEAL, lw=3, solid_capstyle="butt", zorder=4)
     box.annotate(r"$c_1 d_2$", xy=(1.5, 2), xytext=(2.8, 3.45), fontsize=8,
                  ha="center", bbox=dict(facecolor="white", edgecolor="none", pad=.45),
                  arrowprops=dict(arrowstyle="-", color=INK, lw=.7))
-    box.set(xlim=(-.25, 4.25), ylim=(-.25, 4.25))
-    def bond(x0, y0, x1, y1, color):
-        pairs.plot([x0, x1], [y0, y1], lw=2.1, color=color, solid_capstyle="round")
+    box.set(xlim=(-.58, 4.25), ylim=(-.62, 4.28))
+    def bond(x0, y0, x1, y1, color, width=2.1):
+        pairs.plot([x0, x1], [y0, y1], lw=width, color=color, solid_capstyle="butt")
         pairs.scatter([x0, x1], [y0, y1], s=5, color=INK, zorder=3)
     for (x0, y0), name in zip([(0, 1.85), (2.65, 1.85), (0, 0), (2.65, 0)],
                               [r"$K_0$", r"$K_1$", r"$K_2$", r"$K_3$"]):
-        bond(x0, y0, x0+.8, y0, TEAL)
+        bond(x0, y0, x0+.8, y0, TEAL, width=3.3 if name == r"$K_0$" else 2.1)
         if name == r"$K_0$":
-            pairs.plot([x0, x0+.8], [y0, y0], color="white", ls=(0, (2, 2)), lw=.8)
+            pairs.plot([x0, x0+.8], [y0, y0], color=RUST, lw=1.5,
+                       ls=(0, (2.2, 1.6)), dash_capstyle="butt",
+                       path_effects=[withStroke(linewidth=2, foreground="white")])
         elif name == r"$K_1$":
             bond(x0+.8, y0, x0+1.6, y0, RUST)
         elif name == r"$K_2$":
+            pairs.vlines([x0, x0+.8], y0, y0+.8, **lattice)
             bond(x0, y0+.8, x0+.8, y0+.8, RUST)
         else:
             bond(x0+.8, y0, x0+.8, y0+.8, RUST)
-        pairs.text(x0+.48, y0-.32, name, ha="center", va="top", fontsize=8)
+        midpoint = x0 + (.8 if name == r"$K_1$" else .4)
+        pairs.text(midpoint, y0-.32, name, ha="center", va="top", fontsize=8)
     pairs.set(xlim=(-.3, 4.55), ylim=(-.95, 2.88))
     save(fig, "fig_edge_geometry")
 
