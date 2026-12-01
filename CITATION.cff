@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite this software if you use the proofs or reproduction code."
+title: "Proofs and certificates for the product-weighted Knabe spectral-gap criterion"
+authors:
+  - family-names: Tan
+    given-names: Hao
+  - family-names: Zhang
+    given-names: Qimin
+type: software
+license: MIT
+repository-code: "https://github.com/KawhiQaQ/product-weighted-knabe"

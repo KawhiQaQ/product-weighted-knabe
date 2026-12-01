@@ -1,0 +1,120 @@
+\documentclass[tikz,border=1mm]{standalone}
+\usepackage{amsmath}
+\ExplSyntaxOn
+\cs_new_eq:NN \cubeFP \fp_eval:n
+\ExplSyntaxOff
+\definecolor{both}{HTML}{265C70}
+\definecolor{helm}{HTML}{F3B857}
+\definecolor{neither}{HTML}{DFE3EF}
+\definecolor{amberink}{HTML}{784A13}
+\definecolor{ink}{HTML}{1F2D33}
+\definecolor{faint}{HTML}{B0BEC0}
+\definecolor{helmline}{HTML}{006D73}
+\definecolor{lxline}{HTML}{A84D23}
+\newread\certfile
+\newcommand{\smalltext}{\sffamily\fontsize{7.3}{8.6}\selectfont}
+\newcommand{\paneltext}{\sffamily\bfseries\fontsize{9.3}{11}\selectfont}
+\def\helmtag{helm}
+\def\gaptag{gap}
+\def\cubelabelhelm{Helmholtz $t_6$}
+\def\cubelabelgap{Box gap $\gamma_6$}
+\def\cubelabellx{Lemm--Xiang $t_6$ (optimal site interpolation)}
+\def\cubecolorhelm{helmline}
+\def\cubecolorgap{black}
+\def\cubecolorlx{lxline}
+\def\cuberow#1,#2,#3\relax{%
+  \edef\pos{\cubeFP{12+22000*((#2+#3)/2-0.135)}}%
+  \edef\value{\cubeFP{round((#2+#3)/2,5)}}%
+  \edef\keycolor{\csname cubecolor#1\endcsname}%
+  \node[text=\keycolor] at (\pos,-13.5) {\csname cubelabel#1\endcsname};
+  \node[text=\keycolor] at (\pos,-17.0) {\value};
+  \def\kind{#1}\ifx\kind\gaptag
+    \fill[black] (\pos,-21) circle[radius=0.84mm];
+  \else\ifx\kind\helmtag
+    \draw[helmline,line width=1.05pt] (\pos,-19.4) -- (\pos,-22.6);
+  \else
+    \draw[lxline,line width=1.05pt,densely dashed] (\pos,-19.4) -- (\pos,-22.6);
+  \fi\fi}
+% Each CSV row supplies the class of one measured point. Cell centers
+% are fixed at lambda=.670+.005j and ell=7,...,13.
+\def\maprow#1,#2,#3,#4,#5,#6,#7,#8,#9\relax{%
+  \pgfmathtruncatemacro{\col}{round((#2-0.670)/0.005)}%
+  \pgfmathsetmacro{\xpos}{12+3.70*\col}%
+  \pgfmathsetmacro{\ypos}{19+3.80*(#1-7)}%
+  \path[fill=#9,draw=white,line width=.22pt]
+    (\xpos,\ypos) rectangle ++(3.70,3.80);
+  \def\state{#9}\ifx\state\helmtag
+    \path[fill=amberink] ({\xpos+1.85},{\ypos+2.48}) --
+      ++(.58,-.58) -- ++(-.58,-.58) -- ++(-.58,.58) -- cycle;
+  \fi}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm,every node/.style={font=\smalltext,text=ink,inner sep=0pt}]
+\path[use as bounding box] (0,-29) rectangle (178,54);
+\node[anchor=west,font=\paneltext] at (1,51) {(a) Finite-box certificates};
+\node[anchor=west,font=\paneltext] at (119,51) {(b) The box at $\lambda=0.75$};
+\draw[faint!65,line width=.35pt] (116,1) -- (116,53);
+
+\begingroup
+\endlinechar=-1
+\openin\certfile=pvbs_map.csv
+\read\certfile to \header
+\loop\unless\ifeof\certfile
+  \read\certfile to \rowdata
+  \ifx\rowdata\empty\else\expandafter\maprow\rowdata\relax\fi
+\repeat
+\closein\certfile
+\endgroup
+\foreach \ellvalue in {7,...,13}{
+  \node[anchor=east] at (10.8,{20.90+3.8*(\ellvalue-7)}) {\ellvalue};}
+\node[rotate=90] at (2.7,32.3) {Box length $\ell$};
+\foreach \j/\tick in {0/.67,2/.68,4/.69,6/.70,8/.71,10/.72,12/.73,14/.74,16/.75,18/.76,20/.77,22/.78,24/.79,26/.80}{
+  \draw[ink,line width=.32pt] ({13.85+3.70*\j},18.9) -- ++(0,-.7);
+  \node[anchor=north] at ({13.85+3.70*\j},17.5) {0\tick};}
+\node at (62,10.3) {PVBS coupling $\lambda$};
+% Outline the cell illustrated in the right panel.
+\draw[ink,line width=.85pt] (71.48,30.68) rectangle (74.62,33.92);
+\foreach \x/\key/\desc in {12/both/Both weights,46/helm/Helmholtz only,85/neither/Neither}{
+  \path[fill=\key] (\x,1.5) rectangle ++(4.1,3.1);
+  \node[anchor=west] at ({\x+5.4},3.05) {\desc};}
+\path[fill=amberink] (48.05,3.66) -- ++(.61,-.61) -- ++(-.61,-.61) -- ++(-.61,.61) -- cycle;
+
+% An oblique projection of the square preserves each individual site.
+\begin{scope}[shift={(147,16.5)},x={(1.98mm,1.08mm)},y={(-1.98mm,1.08mm)}]
+  \fill[both!17] (0,0) -- (11,0) -- (11,11) -- (0,11) -- cycle;
+  \fill[helm!43] (0,0) -- (10,0) -- (10,10) -- (0,10) -- cycle;
+  \foreach \k in {0,...,11}{
+    \draw[both!36,line width=.30pt] (\k,0)--(\k,11) (0,\k)--(11,\k);}
+  \draw[both,line width=.65pt] (0,11)--(11,11)--(11,0);
+  \draw[amberink!80,line width=.55pt] (0,0) -- (10,0) -- (10,10) -- (0,10) -- cycle;
+  \foreach \i in {0,...,10}{\foreach \j in {0,...,10}{
+    \fill[amberink] (\i,\j) circle[radius=.29mm];}}
+  \foreach \i in {0,...,11}{\fill[both] (\i,11) circle[radius=.47mm];}
+  \foreach \j in {0,...,10}{\fill[both] (11,\j) circle[radius=.47mm];}
+\end{scope}
+\draw[both,line width=.4pt] (158.9,33.8) -- (161.4,42.6) -- (165,42.6);
+\node[anchor=west,text=both,font=\sffamily\fontsize{7}{8}\selectfont] at (166,42.6) {$+23$ sites};
+\path[fill=helm,draw=amberink,line width=.35pt] (121,9.4) rectangle ++(3,3);
+\node[anchor=west] at (126,10.9) {Helmholtz certifies at $11\times11$};
+\path[fill=both] (121,3.7) rectangle ++(3,3);
+\node[anchor=west] at (126,5.2) {Both certify at $12\times12$};
+
+\draw[faint!65,line width=.35pt] (1,-2) -- (177,-2);
+\node[anchor=west,font=\paneltext] at (1,-7.5)
+  {(c) Cubic PVBS box, $7^3$ sites, $\lambda=0.57$};
+\draw[ink,line width=.45pt] (12,-21) -- (166,-21);
+\foreach \j/\labeltext in {0/0.135,1/0.136,2/0.137,3/0.138,4/0.139,5/0.140,6/0.141,7/0.142}{
+  \draw[ink,line width=.35pt] ({12+22*\j},-21) -- ++(0,-1);
+  \node[anchor=north] at ({12+22*\j},-23) {\labeltext};}
+\node[anchor=west] at (169,-21) {Energy};
+\begingroup
+\endlinechar=-1
+\openin\certfile=pvbs_cube.csv
+\read\certfile to \header
+\loop\unless\ifeof\certfile
+  \read\certfile to \rowdata
+  \ifx\rowdata\empty\else\expandafter\cuberow\rowdata\relax\fi
+\repeat
+\closein\certfile
+\endgroup
+\end{tikzpicture}
+\end{document}

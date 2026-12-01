@@ -1,0 +1,10 @@
+.DS_Store
+.venv/
+__pycache__/
+*.pyc
+/lean/.lake/
+/output/
+/figures/*.png
+/figures/pvbs_map.pdf
+/figures/pvbs_map.aux
+/figures/pvbs_map.log
