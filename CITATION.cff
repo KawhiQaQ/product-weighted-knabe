@@ -6,6 +6,10 @@ authors:
     given-names: Hao
   - family-names: Zhang
     given-names: Qimin
+  - family-names: Liao
+    given-names: Yinsheng
+    affiliation: Nanyang Technological University
+    email: liaoyinshengsg@gmail.com
 type: software
 license: MIT
 repository-code: "https://github.com/KawhiQaQ/product-weighted-knabe"
