@@ -8,15 +8,18 @@ For frustration-free nearest-neighbor projector Hamiltonians on a $D$-dimensiona
 
 ## Cite the paper
 
-[Download BibTeX](docs/paper.bib)
+[DOI: 10.5281/zenodo.24787540](https://doi.org/10.5281/zenodo.24787540) · [Download BibTeX](docs/paper.bib)
 
 ```bibtex
 @misc{tan2026knabe,
-  author = {Tan, Hao and Zhang, Qimin and Liao, Yinsheng},
-  title  = {Sharp high-dimensional threshold in the product-weighted {Knabe} spectral-gap criterion},
-  year   = {2026},
-  note   = {Preprint},
-  url    = {https://kawhiqaq.github.io/product-weighted-knabe/}
+  author    = {Tan, Hao and Zhang, Qimin and Liao, Yinsheng},
+  title     = {Sharp high-dimensional threshold in the product-weighted {Knabe} spectral-gap criterion},
+  year      = {2026},
+  month     = dec,
+  publisher = {Zenodo},
+  note      = {Preprint},
+  doi       = {10.5281/zenodo.24787540},
+  url       = {https://doi.org/10.5281/zenodo.24787540}
 }
 ```
 

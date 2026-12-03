@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite this software if you use the proofs or reproduction code."
+message: "Please cite the preprint below when referring to the paper or using the proofs and reproduction code."
 title: "Proofs and certificates for the product-weighted Knabe spectral-gap criterion"
 authors:
   - family-names: Tan
@@ -13,3 +13,23 @@ authors:
 type: software
 license: MIT
 repository-code: "https://github.com/KawhiQaQ/product-weighted-knabe"
+preferred-citation:
+  type: generic
+  title: "Sharp high-dimensional threshold in the product-weighted Knabe spectral-gap criterion"
+  authors:
+    - family-names: Tan
+      given-names: Hao
+      orcid: "https://orcid.org/0009-0008-0533-0144"
+    - family-names: Zhang
+      given-names: Qimin
+      orcid: "https://orcid.org/0009-0000-0963-4075"
+    - family-names: Liao
+      given-names: Yinsheng
+  date-published: "2026-12-01"
+  year: 2026
+  month: 12
+  publisher:
+    name: Zenodo
+  notes: Preprint
+  doi: "10.5281/zenodo.24787540"
+  url: "https://doi.org/10.5281/zenodo.24787540"
